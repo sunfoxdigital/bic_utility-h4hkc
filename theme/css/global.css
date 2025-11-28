@@ -1,0 +1,106 @@
+/* Global Hacks */
+
+.flex {
+	display: flex;
+}
+
+.grid {
+	display: grid;
+	gap: 40px;
+}
+
+.col-2 {
+	grid-template-columns: 1fr;
+}
+
+.col-3 {
+	grid-template-columns: 1fr;
+}
+
+.bic__border-gradient > span,
+.bic__border-gradient > a,
+.bic__border-gradient--section,
+.post-type-archive-programs .entry.type-programs {
+	position:relative;
+}
+
+.post-type-archive-programs .entry.type-programs {
+	border-radius: 20px;
+	overflow: hidden;
+}
+
+.bic__border-gradient > span:after,
+.bic__border-gradient > a:after,
+.bic__border-gradient--section::after,
+.post-type-archive-programs .entry.type-programs::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 5px;
+    background: linear-gradient(135deg,var(--global-palette2) 42%,var(--global-palette1) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+.bic__border-gradient--section::after,
+.post-type-archive-programs .entry.type-programs:after {
+	z-index: 1;
+}
+
+.post-type-archive-programs .entry .post-thumbnail,
+.post-type-archive-programs .entry .entry-content-wrap {
+	position: relative;
+	z-index: 2;
+}
+
+.post-type-archive-programs .entry .post-thumbnail img {
+    padding: 24px;
+    border-radius: 32px;
+}
+
+.kb-button.kt-btn-width-type-auto {
+	transition: .1s .12s ease-in-out;
+}
+
+.kb-button.kt-btn-width-type-auto:hover {
+	padding-left: 25px;
+	padding-right: 35px;
+}
+
+.kb-button.kt-btn-width-type-auto:after {
+    content: url("/wp-content/uploads/2024/11/bic__button-arrow.svg");
+	width: 12px;
+	position: absolute;
+    right: 15px;
+	opacity: 0;
+	transform: translatex(-100%);
+	transition: .1s .12s ease-in-out;
+}
+
+.kb-button.kt-btn-width-type-auto:hover:after {
+	opacity: 1;
+	transform: translatex(0);
+}
+
+.program-sidebar {
+    gap: 0;
+}
+
+@media(min-width: 700px) {
+	.col-2 {
+		grid-template-columns: 1fr 1fr;
+	}
+	
+	.col-3 {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media(min-width: 980px) {
+	.col-3 {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+}
